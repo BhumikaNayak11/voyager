@@ -1,0 +1,48 @@
+<section class="py-20 px-4 bg-gradient-to-b from-white to-blue-50" id="destinations">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl mb-4 font-bold">Featured Destinations</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Discover our handpicked selection of breathtaking destinations around the world
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      <div *ngFor="let destination of destinations"
+           class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+        <div class="relative h-64 overflow-hidden">
+          <img [src]="destination.image" [alt]="destination.name" 
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <div class="flex items-center gap-1 text-white mb-2">
+              <lucide-icon [img]="MapPin" class="w-4 h-4"></lucide-icon>
+              <h3 class="text-xl font-semibold">{{ destination.name }}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-1">
+              <lucide-icon [img]="Star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></lucide-icon>
+              <span class="text-sm">
+                {{ destination.rating }} ({{ destination.reviews }} reviews)
+              </span>
+            </div>
+            <span class="text-primary font-semibold">{{ destination.price }}</span>
+          </div>
+          <button class="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg hover:shadow-lg transition-all flex items-center justify-center gap-2 group font-semibold">
+            View Details
+            <lucide-icon [img]="ArrowRight" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></lucide-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="px-8 py-4 border-2 border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-all font-semibold">
+        View All Destinations
+      </button>
+    </div>
+  </div>
+</section>
